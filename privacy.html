@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy ? My GPS Group Tracker</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; background: #f2f6f7; color: #0f172a; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.55; }
+  main { max-width: 860px; margin: 32px auto; background: #fff; padding: 32px 28px 48px; border-radius: 18px; box-shadow: 0 8px 30px rgba(15,23,42,.08); }
+  h1 { font-size: 28px; margin: 0 0 8px; color: #0f766e; }
+  h2 { font-size: 20px; margin: 28px 0 8px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+  h3 { font-size: 16px; margin: 20px 0 6px; }
+  p, li { font-size: 15px; }
+  ul, ol { padding-left: 22px; }
+  a { color: #0f766e; }
+  code { background: #f1f5f9; padding: 1px 4px; border-radius: 4px; font-size: 0.92em; }
+  hr { border: 0; border-top: 1px solid #e2e8f0; margin: 24px 0; }
+  @media (max-width: 640px) { main { margin: 0; border-radius: 0; padding: 20px 16px 36px; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Privacy Policy — My GPS Group Tracker</h1>
+<p><strong>Effective date:</strong> January 1, 2027</p>
+<p>My GPS Group Tracker ("the App", "we", "us") is a private group location-sharing app.
+This Privacy Policy explains what information the App handles, how it is used and
+shared, and the choices you have.</p>
+<p><strong>Contact:</strong> <code>mygpsgrouptracker@gmail.com</code></p>
+<p>The App has no accounts, no sign-up, and no email or phone number login. Groups are
+joined using a random invite code/QR.</p>
+<hr />
+<h2>1. Information we handle</h2>
+<h3>Phone location and status</h3>
+<ul>
+<li><strong>Precise location (GPS coordinates)</strong> — collected while group location sharing is
+  active, including when the app is in the background or the screen is off.</li>
+<li><strong>Battery level</strong> — your phone's battery percentage.</li>
+<li><strong>Timestamps</strong> — when a location was recorded and sent.</li>
+<li><strong>Device ID</strong> — a random pseudonymous identifier generated on your device. It is not
+  your hardware IMEI, MAC address, phone number, or advertising ID.</li>
+</ul>
+<p>Phone location coordinates are <strong>encrypted on your device before upload</strong> using a key
+derived from your group's random invite secret. The invite secret and encryption key
+stay on your device and are not stored in our backend; we cannot read your group's
+coordinates.</p>
+<h3>Names and group name</h3>
+<ul>
+<li><strong>Display name</strong> — the name you enter, stored locally and synced in plain text so
+  group members can identify you.</li>
+<li><strong>Group name</strong> — optional; stored in plain text so group members see the same label.</li>
+</ul>
+<p>Names and group names are <strong>not encrypted</strong>.</p>
+<h3>Invite code / QR</h3>
+<p>Your invite secret is stored on your device and encoded in the QR code or code you
+choose to share. Anyone you share it with can join the group and decrypt group
+locations, so only share it with people you trust.</p>
+<h3>Optional TKStar hardware tracker</h3>
+<p>If you add a TKStar tracker:</p>
+<ul>
+<li>The <strong>tracker ID and password</strong> you enter are stored locally in the app on your
+  phone and are not sent to our backend.</li>
+<li>Your phone uses them to sign in to the TKStar cloud and read the tracker's latest
+  position and battery level.</li>
+<li>That position is then shared with your group as an encrypted location update.</li>
+<li>TKStar's own cloud service receives and stores the tracker data and credentials
+  under its own privacy policy; we do not control its storage or retention.</li>
+</ul>
+<h3>Permissions</h3>
+<ul>
+<li><strong>Location (including background / “Allow all the time”)</strong> — to show your position
+  to your group and keep sharing with the screen off. Background sharing shows an
+  ongoing notification.</li>
+<li><strong>Notifications</strong> — for that ongoing background-sharing notification.</li>
+<li><strong>Camera</strong> — only to scan invite QR codes; frames are processed on-device and are
+  not stored or uploaded by us.</li>
+<li><strong>Internet</strong> — to sync with the backend and load maps/TKStar data.</li>
+</ul>
+<p>Phone battery level does not require an additional permission.</p>
+<hr />
+<h2>2. How information is used</h2>
+<ul>
+<li>To show group members' locations, battery, status, and history/tracking lines to
+  other members of the same group.</li>
+<li>To create/join groups via invite and sync display names and the group name.</li>
+<li>To optionally fetch a TKStar tracker's position/battery from the TKStar cloud and
+  share it (encrypted) with your group.</li>
+<li>To keep the service reliable and secure (rate limiting, abuse prevention, debugging).</li>
+</ul>
+<p>We do <strong>not sell</strong> personal data. The current version uses <strong>no advertising or
+third-party analytics SDKs</strong>.</p>
+<hr />
+<h2>3. Storage and retention</h2>
+<p>We use <strong>Supabase</strong> as our cloud hosting/backend provider to store:</p>
+<ul>
+<li>group IDs, device IDs, display names, and last-seen timestamps;</li>
+<li>encrypted location updates (ciphertext, sequence numbers, timestamps);</li>
+<li>optional group display names;</li>
+<li>server-side security/rate-limit counters.</li>
+</ul>
+<p>Data is transmitted over HTTPS/TLS. Location coordinates are encrypted before upload;
+names, group names, device IDs, and timestamps are stored in plain text.</p>
+<p><strong>Retention:</strong></p>
+<ul>
+<li>Location updates older than <strong>7 days</strong> are automatically deleted on the server,
+  except the newest update per device (kept so an offline member's last known marker
+  remains available).</li>
+<li>Device rows, names, and group names remain until deleted on request.</li>
+<li>Leaving a group creates a fresh group on your phone; old server-side group data is
+  not automatically removed unless deleted on request.</li>
+</ul>
+<hr />
+<h2>4. Sharing and types of recipients</h2>
+<ul>
+<li><strong>Your group members</strong> — encrypted locations, display names, battery/status, and
+  group name are visible to members who have the group invite/group ID.</li>
+<li><strong>Supabase</strong> — cloud hosting/database provider processing the data described above
+  on our behalf.</li>
+<li><strong>OpenStreetMap Foundation and OpenTopoMap</strong> — map tile providers. They receive
+  your IP address, User-Agent, requested map-tile coordinates (which can reveal the
+  map area you are viewing), and timestamp. We do not send them group names, member
+  names, or encrypted location updates.</li>
+<li><strong>TKStar / My TK-Star / WINNES cloud</strong> — only if you enable a TKStar tracker; the
+  tracker data and credentials you provide are sent to that service to retrieve
+  tracker position.</li>
+<li><strong>Google Play</strong> — if you install the App through Google Play, Google processes
+  installation/Play account data under Google's terms. The current version has no
+  in-app purchases or ads.</li>
+<li><strong>Legal/security</strong> — we may disclose data if required by law or to protect the
+  App, our users, or the public, or to investigate abuse.</li>
+</ul>
+<p>We do not sell personal data.</p>
+<hr />
+<h2>5. Security</h2>
+<ul>
+<li>Location coordinates are encrypted on your device before upload; group members
+  decrypt them using the group key.</li>
+<li>Data is sent over HTTPS/TLS.</li>
+<li>We do not store the group encryption key in our backend.</li>
+<li>No method is completely secure. Anyone with your invite secret/QR can decrypt group
+  coordinates. Names, group names, and TKStar cloud data are not end-to-end encrypted.</li>
+</ul>
+<hr />
+<h2>6. Your choices and rights</h2>
+<ul>
+<li><strong>Location/notifications/camera:</strong> manage or revoke permissions in Android settings.
+  The App cannot share your location without location permission.</li>
+<li><strong>Leave group:</strong> creates a fresh group on your phone.</li>
+<li><strong>Delete data:</strong> email <code>mygpsgrouptracker@gmail.com</code> with subject “Data deletion”.
+  Include the group name and any details that help us identify the records (e.g.
+  display name, group invite/ID). We will delete associated location updates, device
+  rows, names, and group name to the extent technically feasible. Because there are
+  no accounts, we may not be able to identify records without enough information.</li>
+<li><strong>Access/correction/portability/objection:</strong> contact the same email. If you are in
+  the EEA/UK, you may also contact your local data-protection authority.</li>
+</ul>
+<hr />
+<h2>7. International processing</h2>
+<p>The App and its providers may process/store data outside your country, including where
+Supabase, map providers, or TKStar infrastructure operate.</p>
+<hr />
+<h2>8. Children</h2>
+<p>The App is not directed to children under 13 (or the minimum age required in your
+country). Do not use it if you are below that age.</p>
+<hr />
+<h2>9. Changes</h2>
+<p>We may update this policy when features change (for example, Pro subscriptions or ads).
+We will post the updated policy with a new effective date and update Google Play's
+Data Safety information as required.</p>
+<hr />
+<h2>10. Contact</h2>
+<p><strong>My GPS Group Tracker</strong>
+Email: <code>mygpsgrouptracker@gmail.com</code></p>
+</main>
+</body>
+</html>
